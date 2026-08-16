@@ -93,7 +93,7 @@ async function onMediaState(tabId, frameId, playing) {
   }
 }
 
-async function setRole(role, tabId) {
+async function setRole(role, tabId, audioOnly = false) {
   const s = await getState();
   const patch = {};
   if (role === ROLE.PRIMARY) {
@@ -110,7 +110,7 @@ async function setRole(role, tabId) {
   }
   await setState(patch);
   if (tabId != null) await ensureAgent(tabId);
-  return getModel();
+  return getModel(audioOnly);
 }
 
 const INTERNAL = /^(about:|chrome:|moz-extension:|chrome-extension:|resource:|view-source:)/;
