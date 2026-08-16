@@ -94,4 +94,20 @@ li .title {
   border-color: #3a6a8a;
 }
 
-.role-toggle.s
+.role-toggle.secondary {
+  background: rgba(200, 140, 90, 0.2);
+  color: #d4a85a;
+  border-color: #6a5a3a;
+}
+
+footer {
+  padding: 10px 16px;
+  font-size: 11px;
+  color: #d47a7a;
+  border-top: 1px solid #2a2a2a;
+  min-height: 18px;
+}
+
+footer:empty {
+  display: none;
+}
