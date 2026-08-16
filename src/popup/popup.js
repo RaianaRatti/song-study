@@ -4,50 +4,91 @@ import { MSG, ROLE } from "../common/constants.js";
 const listEl = document.getElementById("tabs");
 const statusEl = document.getElementById("status");
 const enabledEl = document.getElementById("enabled");
+const audioOnlyEl = document.getElementById("audioOnly");
 const errorEl = document.getElementById("error");
+const emptyEl = document.getElementById("empty");
 
-const call = (message) => api.runtime.sendMessage(message);
+const call = (message) =>
+  api.runtime.sendMessage({ ...message, audioOnly: audioOnlyEl.checked });
+
+function makeSwitch(on, role, label, onToggle) {
+  const btn = document.createElement("button");
+  btn.className = `switch ${role}` + (on ? " on" : "");
+  btn.setAttribute("role", "switch");
+  btn.setAttribute("aria-checked", String(on));
+  btn.setAttribute("aria-label", label);
+  const knob = document.createElement("span");
+  knob.className = "knob";
+  btn.append(knob);
+  btn.onclick = onToggle;
+  return btn;
+}
 
 function render(model) {
   const { state, tabs } = model;
   enabledEl.checked = state.enabled;
-  statusEl.textContent = state.primaryPlaying ? "Primary playing" : "Primary idle";
+  statusEl.textContent = state.primaryTabId == null
+    ? "No primary tab selected"
+    : state.primaryPlaying
+      ? "Primary playing"
+      : "Primary idle";
   errorEl.textContent = state.lastError ?? "";
+  emptyEl.hidden = tabs.length > 0;
 
   listEl.replaceChildren();
   for (const tab of tabs) {
+    const isPrimary = state.primaryTabId === tab.id;
+    const isSecondary = state.secondaryTabId === tab.id;
+
     const li = document.createElement("li");
 
     const title = document.createElement("span");
     title.className = "title";
-    title.textContent = (tab.audible ? "* " : "") + tab.title;
-    title.title = tab.url;
+    const dot = document.createElement("span");
+    dot.className = "dot" + (tab.audible ? " live" : "");
+    const text = document.createElement("span");
+    text.textContent = tab.title;
+    text.title = tab.url;
+    title.append(dot, text);
 
-    const p = document.createElement("button");
-    p.textContent = "Primary";
-    if (state.primaryTabId === tab.id) p.classList.add("active");
-    p.onclick = async () => {
-      const next = state.primaryTabId === tab.id ? null : tab.id;
-      render(await call({ type: MSG.SET_ROLE, role: ROLE.PRIMARY, tabId: next }));
-    };
+    const primaryCell = document.createElement("span");
+    primaryCell.className = "cell";
+    primaryCell.append(
+      makeSwitch(isPrimary, "primary", `Set ${tab.title} as primary`, async () => {
+        render(await call({
+          type: MSG.SET_ROLE,
+          role: ROLE.PRIMARY,
+          tabId: isPrimary ? null : tab.id
+        }));
+      })
+    );
 
-    const s = document.createElement("button");
-    s.textContent = "Secondary";
-    if (state.secondaryTabId === tab.id) s.classList.add("active");
-    s.onclick = async () => {
-      const next = state.secondaryTabId === tab.id ? null : tab.id;
-      render(await call({ type: MSG.SET_ROLE, role: ROLE.SECONDARY, tabId: next }));
-    };
+    const secondaryCell = document.createElement("span");
+    secondaryCell.className = "cell";
+    secondaryCell.append(
+      makeSwitch(isSecondary, "secondary", `Set ${tab.title} as secondary`, async () => {
+        render(await call({
+          type: MSG.SET_ROLE,
+          role: ROLE.SECONDARY,
+          tabId: isSecondary ? null : tab.id
+        }));
+      })
+    );
 
-    li.append(title, p, s);
+    li.append(title, primaryCell, secondaryCell);
     listEl.append(li);
   }
+}
+
+async function refresh() {
+  render(await call({ type: MSG.GET_MODEL }));
 }
 
 enabledEl.onchange = async () => {
   render(await call({ type: MSG.SET_ENABLED, enabled: enabledEl.checked }));
 };
 
-(async () => {
-  render(await call({ type: MSG.GET_MODEL }));
-})();
+audioOnlyEl.onchange = refresh;
+
+setInterval(refresh, 2000);
+refresh();
