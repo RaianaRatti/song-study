@@ -29,7 +29,7 @@ Position is preserved because `HTMLMediaElement.pause()` does not reset `current
 ## 3. File structure
 
 ```
-tab-audio-relay/
+song-study/
   package.json
   README.md
   PLAN.md
@@ -66,7 +66,7 @@ tab-audio-relay/
 **Files touched:** `package.json`, `.gitignore`
 
 ```bash
-mkdir tab-audio-relay && cd tab-audio-relay
+mkdir song-study && cd song-study
 git init
 npm init -y
 npm i -D esbuild web-ext archiver
@@ -77,7 +77,7 @@ mkdir -p src/common src/background src/content src/popup scripts icons
 
 ```json
 {
-  "name": "tab-audio-relay",
+  "name": "song-study",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -143,7 +143,7 @@ function manifestFor(base, target) {
   } else {
     m.background = { scripts: ["background.js"] };
     m.browser_specific_settings = {
-      gecko: { id: "tab-audio-relay@local", strict_min_version: "115.0" }
+      gecko: { id: "song-study@local", strict_min_version: "115.0" }
     };
   }
   return m;
@@ -191,12 +191,12 @@ import archiver from "archiver";
 const target = process.argv[2] ?? "chrome";
 await mkdir("dist/artifacts", { recursive: true });
 
-const out = createWriteStream(`dist/artifacts/tab-audio-relay-${target}.zip`);
+const out = createWriteStream(`dist/artifacts/song-study-${target}.zip`);
 const zip = archiver("zip", { zlib: { level: 9 } });
 zip.pipe(out);
 zip.directory(`dist/${target}/`, false);
 await zip.finalize();
-console.log(`wrote dist/artifacts/tab-audio-relay-${target}.zip`);
+console.log(`wrote dist/artifacts/song-study-${target}.zip`);
 ```
 
 ## Step 3: Shared modules

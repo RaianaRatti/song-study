@@ -1,0 +1,30 @@
+{
+  "name": "song-study",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev:firefox": "npm run build && web-ext run --source-dir dist/firefox --browser-console",
+    "package:firefox": "npm run build && web-ext build --source-dir dist/firefox --artifacts-dir dist/artifacts --overwrite-dest",
+    "package:chrome": "npm run build && node scripts/zip.mjs chrome"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "esbuild": "^0.23.1",
+    "web-ext": "^8.10.0"
+  },
+  "description": "",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RaianaRatti/song-study.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RaianaRatti/song-study/issues"
+  },
+  "homepage": "https://github.com/RaianaRatti/song-study#readme"
+}
