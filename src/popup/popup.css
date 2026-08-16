@@ -1,0 +1,9 @@
+body { width: 380px; margin: 0; font: 13px system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center;
+         padding: 8px 10px; border-bottom: 1px solid #ddd; }
+ul { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; }
+li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #f0f0f0; }
+li .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button { border: 1px solid #bbb; background: #fff; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+button.active { background: #2b6cb0; color: #fff; border-color: #2b6cb0; }
+footer { padding: 6px 10px; color: #a00; }
