@@ -7,10 +7,17 @@
   <body>
     <header>
       <span id="status">Loading</span>
-      <label><input type="checkbox" id="enabled" /> Enabled</label>
+      <label class="mini"><input type="checkbox" id="audioOnly" /> Audio only</label>
+      <label class="mini"><input type="checkbox" id="enabled" /> On</label>
     </header>
+    <div class="colheads">
+      <span class="spacer"></span>
+      <span>Primary</span>
+      <span>Secondary</span>
+    </div>
     <ul id="tabs"></ul>
-    <footer><small id="error"></small></footer>
+    <p id="empty" class="empty" hidden>No tabs available.</p>
+    <footer id="error"></footer>
     <script src="popup.js"></script>
   </body>
 </html>

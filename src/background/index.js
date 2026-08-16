@@ -158,7 +158,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         return setRole(msg.role, msg.tabId, !!msg.audioOnly);
       case MSG.SET_ENABLED:
         await setState({ enabled: !!msg.enabled });
-        return getModel();
+        return getModel(!!msg.audioOnly);
       default:
         return null;
     }
