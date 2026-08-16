@@ -113,18 +113,36 @@ async function setRole(role, tabId) {
   return getModel();
 }
 
-async function getModel() {
+const INTERNAL = /^(about:|chrome:|moz-extension:|chrome-extension:|resource:|view-source:)/;
+
+async function getModel(audioOnly = false) {
   const s = await getState();
   const tabs = await api.tabs.query({});
+
+  const rank = (t) => {
+    if (t.id === s.primaryTabId || t.id === s.secondaryTabId) return 0;
+    if (t.audible) return 1;
+    return 2;
+  };
+
   const list = tabs
-    .filter((t) => t.audible || t.id === s.primaryTabId || t.id === s.secondaryTabId)
+    .filter((t) => !INTERNAL.test(t.url ?? ""))
+    .filter((t) => {
+      if (!audioOnly) return true;
+      return t.audible || t.id === s.primaryTabId || t.id === s.secondaryTabId;
+    })
     .map((t) => ({
       id: t.id,
       title: t.title ?? "(untitled)",
       url: t.url ?? "",
       audible: !!t.audible,
-      favIconUrl: t.favIconUrl ?? null
-    }));
+      windowId: t.windowId
+    }))
+    .sort((a, b) => {
+      const d = rank(a) - rank(b);
+      return d !== 0 ? d : a.title.localeCompare(b.title);
+    });
+
   return { state: s, tabs: list };
 }
 
@@ -135,9 +153,9 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         await onMediaState(sender.tab?.id, sender.frameId ?? 0, msg.playing);
         return { ok: true };
       case MSG.GET_MODEL:
-        return getModel();
+        return getModel(!!msg.audioOnly);
       case MSG.SET_ROLE:
-        return setRole(msg.role, msg.tabId);
+        return setRole(msg.role, msg.tabId, !!msg.audioOnly);
       case MSG.SET_ENABLED:
         await setState({ enabled: !!msg.enabled });
         return getModel();
