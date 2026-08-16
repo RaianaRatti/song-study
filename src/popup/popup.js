@@ -48,4 +48,6 @@ enabledEl.onchange = async () => {
   render(await call({ type: MSG.SET_ENABLED, enabled: enabledEl.checked }));
 };
 
-render(await call({ type: MSG.GET_MODEL }));
+(async () => {
+  render(await call({ type: MSG.GET_MODEL }));
+})();
