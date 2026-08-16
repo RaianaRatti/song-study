@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Audio Relay",
+  "version": "0.1.0",
+  "description": "Resume a secondary tab's audio when the primary tab's audio stops.",
+  "permissions": ["tabs", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Tab Audio Relay",
+    "default_popup": "popup/popup.html"
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
