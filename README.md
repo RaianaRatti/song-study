@@ -4,7 +4,18 @@ A browser extension that links two tabs. Mark one as **Primary** and one as **Se
 
 Useful for things like keeping a podcast paused while background music resumes automatically, or vice versa, without touching either tab manually.
 
-## Live demo
+## Table of Contents
+
+- [Demo](#demo)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Limitations](#limitations)
+- [Development](#development)
+- [License](#license)
+
+## Demo
 
 *Coming soon*
 
@@ -22,34 +33,16 @@ A content script watches for play and pause events in each tab and reports state
 
 ## Installation
 
-### For end users (once published)
-
-Install directly from Firefox Add-ons:
-
-**[Get Tab Audio Relay on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/pause-n-play/)** *(link will go live after the listing is approved, see Publishing below)*
-
-Click **Add to Firefox** and you're done. No terminal, no files to download manually.
-
-### For developers: temporary install
-
-1. Build the extension:
+1. Get the code and build it:
    ```bash
+   git clone https://github.com/RaianaRatti/pause-n-play.git
+   cd pause-n-play
    npm install
    npm run build
    ```
-2. Go to `about:debugging#/runtime/this-firefox` in Firefox.
-3. Click **Load Temporary Add-on** and select `dist/firefox/manifest.json`.
-
-This version is cleared when Firefox restarts. Reload it from the same page after each `npm run build`.
-
-### Chrome / Chromium-based browsers
-
-```bash
-npm install
-npm run build
-```
-
-Go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome`.
+2. Load the unpacked extension:
+   - **Firefox**: go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `dist/firefox/manifest.json`. This is cleared on restart, so reload it after each `npm run build`.
+   - **Chrome / Chromium-based browsers**: go to `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select `dist/chrome`.
 
 ## Usage
 
@@ -76,36 +69,6 @@ npm run dev:firefox   # builds and launches Firefox with the extension loaded
 ```
 
 See `PLAN.md` for the full build design and file structure.
-
-## Publishing to Firefox Add-ons (for maintainers)
-
-This makes the extension publicly installable by anyone with one click, instead of requiring a manually shared `.xpi` file.
-
-1. **Create a developer account** at [addons.mozilla.org](https://addons.mozilla.org) if you don't already have one.
-
-2. **Build the package:**
-   ```bash
-   npm run package:firefox
-   ```
-   This produces `dist/artifacts/tab-audio-relay-firefox.zip`.
-
-3. **Submit through the AMO dashboard** (not the CLI signing command). Go to **Submit a New Add-on**, choose **On this site** (the listed channel), and upload the zip from step 2.
-
-4. **Fill out the listing:**
-   - Name, summary, and a longer description
-   - Up to 2 categories (for example, Tabs, and Photos, Music & Videos)
-   - An icon and at least one screenshot
-   - A support email
-   - A license
-   - A privacy policy, only required if data leaves the user's device. This extension makes no network calls, so state that explicitly in the reviewer notes rather than leaving it blank.
-
-5. **In "Notes for Reviewers,"** explain why the extension requests `<all_urls>` host permissions: it needs to detect and control audio elements on whichever tabs the user selects as Primary or Secondary, which can be any site. This context speeds up manual review, since broad host permissions usually trigger one.
-
-6. **Wait for review.** Automated validation typically completes within about 30 minutes. Because of the host permissions, expect a manual review pass as well, which can take longer, sometimes a few days.
-
-7. **Once approved**, the extension gets a permanent public page on addons.mozilla.org. Update the link at the top of this README's Installation section once that page is live.
-
-Note: Mozilla's automated linter rejects add-on names containing "Firefox" or "Mozilla," so keep the name as "Tab Audio Relay."
 
 ## License
 
