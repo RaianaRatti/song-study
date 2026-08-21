@@ -1,4 +1,4 @@
-# Tab Audio Relay
+# Pause 'n Play
 
 A browser extension that links two tabs. Mark one as **Primary** and one as **Secondary**. When the primary tab's audio stops, the secondary tab resumes right where it left off. When the primary starts playing again, the secondary pauses.
 
