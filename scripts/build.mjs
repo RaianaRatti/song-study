@@ -10,7 +10,13 @@ function manifestFor(base, target) {
   } else {
     m.background = { scripts: ["background.js"] };
     m.browser_specific_settings = {
-      gecko: { id: "song-study@local", strict_min_version: "115.0" }
+      gecko: {
+        id: "pause-n-play@local",
+        strict_min_version: "115.0",
+        data_collection_permissions: {
+          required: ["none"]
+        }
+      }
     };
   }
   return m;

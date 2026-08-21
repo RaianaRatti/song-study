@@ -26,7 +26,7 @@ A content script watches for play and pause events in each tab and reports state
 
 Install directly from Firefox Add-ons:
 
-**[Get Tab Audio Relay on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/song-study/)** *(link will go live after the listing is approved, see Publishing below)*
+**[Get Tab Audio Relay on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/pause-n-play/)** *(link will go live after the listing is approved, see Publishing below)*
 
 Click **Add to Firefox** and you're done. No terminal, no files to download manually.
 

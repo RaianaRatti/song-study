@@ -5,9 +5,9 @@ import archiver from "archiver";
 const target = process.argv[2] ?? "chrome";
 await mkdir("dist/artifacts", { recursive: true });
 
-const out = createWriteStream(`dist/artifacts/song-study-${target}.zip`);
+const out = createWriteStream(`dist/artifacts/pause-n-play-${target}.zip`);
 const zip = archiver("zip", { zlib: { level: 9 } });
 zip.pipe(out);
 zip.directory(`dist/${target}/`, false);
 await zip.finalize();
-console.log(`wrote dist/artifacts/song-study-${target}.zip`);
+console.log(`wrote dist/artifacts/pause-n-play-${target}.zip`);

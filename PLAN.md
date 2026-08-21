@@ -29,7 +29,7 @@ Position is preserved because `HTMLMediaElement.pause()` does not reset `current
 ## 3. File structure
 
 ```
-song-study/
+pause-n-play/
   package.json
   README.md
   PLAN.md
@@ -66,7 +66,7 @@ song-study/
 **Files touched:** `package.json`, `.gitignore`
 
 ```bash
-mkdir song-study && cd song-study
+mkdir pause-n-play && cd pause-n-play
 git init
 npm init -y
 npm i -D esbuild web-ext archiver
@@ -77,7 +77,7 @@ mkdir -p src/common src/background src/content src/popup scripts icons
 
 ```json
 {
-  "name": "song-study",
+  "name": "pause-n-play",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -143,7 +143,7 @@ function manifestFor(base, target) {
   } else {
     m.background = { scripts: ["background.js"] };
     m.browser_specific_settings = {
-      gecko: { id: "song-study@local", strict_min_version: "115.0" }
+      gecko: { id: "pause-n-play@local", strict_min_version: "115.0" }
     };
   }
   return m;
@@ -191,12 +191,12 @@ import archiver from "archiver";
 const target = process.argv[2] ?? "chrome";
 await mkdir("dist/artifacts", { recursive: true });
 
-const out = createWriteStream(`dist/artifacts/song-study-${target}.zip`);
+const out = createWriteStream(`dist/artifacts/pause-n-play-${target}.zip`);
 const zip = archiver("zip", { zlib: { level: 9 } });
 zip.pipe(out);
 zip.directory(`dist/${target}/`, false);
 await zip.finalize();
-console.log(`wrote dist/artifacts/song-study-${target}.zip`);
+console.log(`wrote dist/artifacts/pause-n-play-${target}.zip`);
 ```
 
 ## Step 3: Shared modules
