@@ -72,4 +72,4 @@ See `PLAN.md` for the full build design and file structure.
 
 ## License
 
-Personal project, no license specified.
+MIT
