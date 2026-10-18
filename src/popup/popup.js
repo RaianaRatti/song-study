@@ -7,6 +7,22 @@ const enabledEl = document.getElementById("enabled");
 const audioOnlyEl = document.getElementById("audioOnly");
 const errorEl = document.getElementById("error");
 const emptyEl = document.getElementById("empty");
+const themeEl = document.getElementById("theme");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeEl.textContent = theme === "light" ? "☀" : "☾";
+  themeEl.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+}
+
+themeEl.onclick = () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(next);
+  api.storage.local.set({ theme: next });
+};
+
+applyTheme("dark");
+api.storage.local.get("theme").then(({ theme }) => applyTheme(theme ?? "dark"));
 
 const call = (message) =>
   api.runtime.sendMessage({ ...message, audioOnly: audioOnlyEl.checked });

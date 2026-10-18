@@ -42,6 +42,10 @@ async function buildTarget(base, target) {
 
   await cp("src/popup/popup.html", `${outdir}/popup/popup.html`);
   await cp("src/popup/popup.css", `${outdir}/popup/popup.css`);
+  await cp(
+    "node_modules/@fontsource/vt323/files/vt323-latin-400-normal.woff2",
+    `${outdir}/popup/vt323.woff2`
+  );
   await cp("icons", `${outdir}/icons`, { recursive: true });
   await writeFile(
     `${outdir}/manifest.json`,
